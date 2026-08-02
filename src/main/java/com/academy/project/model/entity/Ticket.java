@@ -1,5 +1,6 @@
 package com.academy.project.model.entity;
 
+import com.academy.project.model.entity.enums.TicketStatus;
 import jakarta.persistence.*;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;

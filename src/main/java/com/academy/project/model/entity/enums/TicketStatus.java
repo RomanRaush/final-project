@@ -1,4 +1,4 @@
-package com.academy.project.model.entity;
+package com.academy.project.model.entity.enums;
 
 public enum TicketStatus {
     BOOKED,

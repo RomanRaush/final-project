@@ -1,0 +1,44 @@
+package com.academy.project.model.entity;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "routes")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Route {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    @Column(name = "route_number", nullable = false, length = 20)
+    private String routeNumber;
+    @Column(name = "departure_city", nullable = false, length = 100)
+    private String departureCity;
+    @Column(name = "arrival_city", nullable = false, length = 100)
+    private String arrivalCity;
+    @Column(name = "departure_time", nullable = false)
+    private LocalDateTime departureTime;
+    @Column(name = "arrival_time", nullable = false)
+    private LocalDateTime arrivalTime;
+    @Column(name = "flight_duration_minutes", nullable = false)
+    private Integer flightDurationMinutes;
+    @Column(name = "days_of_week", nullable = false, length = 20)
+    private String daysOfWeek;
+    @Column(name = "total_seats", nullable = false)
+    private int totalSeats;
+    @Column(name = "base_price", nullable = false, precision = 10, scale = 2)
+    private BigDecimal basePrice;
+    @Column(name = "valid_from", nullable = false)
+    private java.time.LocalDate validFrom;
+    @Column(name = "valid_until")
+    private java.time.LocalDate validUntil;
+}

@@ -1,6 +1,6 @@
 package com.academy.project.dto;
 
-import com.academy.project.model.entity.Role;
+import com.academy.project.model.entity.enums.Role;
 import lombok.Data;
 
 import java.time.LocalDateTime;
