@@ -9,7 +9,7 @@ import com.academy.project.model.repository.UserRepository;
 import com.academy.project.service.UserService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -17,7 +17,7 @@ import org.springframework.stereotype.Service;
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
-    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     @Transactional
@@ -35,7 +35,7 @@ public class UserServiceImpl implements UserService {
                 .email(form.getEmail())
                 .passwordHash(passwordEncoder.encode(form.getPassword()))
                 .firstName(form.getFirstName())
-                .lastName(form.getFirstName())
+                .lastName(form.getLastName())
                 .role(Role.CLIENT)
                 .build();
 
