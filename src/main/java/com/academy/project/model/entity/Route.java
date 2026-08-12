@@ -1,5 +1,6 @@
 package com.academy.project.model.entity;
 
+import com.academy.project.model.entity.enums.RouteStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -8,6 +9,7 @@ import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 @Entity
 @Table(name = "routes")
@@ -26,9 +28,9 @@ public class Route {
     @Column(name = "arrival_city", nullable = false, length = 100)
     private String arrivalCity;
     @Column(name = "departure_time", nullable = false)
-    private LocalDateTime departureTime;
+    private LocalTime departureTime;
     @Column(name = "arrival_time", nullable = false)
-    private LocalDateTime arrivalTime;
+    private LocalTime arrivalTime;
     @Column(name = "flight_duration_minutes", nullable = false)
     private Integer flightDurationMinutes;
     @Column(name = "days_of_week", nullable = false, length = 20)
@@ -41,4 +43,14 @@ public class Route {
     private java.time.LocalDate validFrom;
     @Column(name = "valid_until")
     private java.time.LocalDate validUntil;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private RouteStatus status = RouteStatus.ACTIVE;
+    @Column(name = "created_at", updatable = false)
+    private LocalDateTime createdAt;
+
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+    }
 }
