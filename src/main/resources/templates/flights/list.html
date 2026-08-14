@@ -17,6 +17,7 @@
             <th>Arrival</th>
             <th>Price</th>
             <th>Status</th>
+            <th>Action</th>
         </tr>
         </thead>
         <tbody>
@@ -25,9 +26,12 @@
             <td th:text="${#temporals.format(flight.arrivalTime, 'dd.MM.yyyy HH:mm')}">01.01.2026 11:30</td>
             <td th:text="${flight.currentPrice}">99.99</td>
             <td th:text="${flight.status}">SCHEDULED</td>
+            <td>
+                <a th:href="@{/flights/{id}/book(id=${flight.id})}" class="btn btn-sm btn-primary">Book</a>
+            </td>
         </tr>
         <tr th:if="${#lists.isEmpty(flights)}">
-            <td colspan="4" class="text-center">No upcoming flights for this route</td>
+            <td colspan="5" class="text-center">No upcoming flights for this route</td>
         </tr>
         </tbody>
     </table>
