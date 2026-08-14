@@ -6,7 +6,6 @@ import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 
 @Entity
 @Table(name = "flights")
@@ -26,9 +25,9 @@ public class Flight {
     @ToString.Exclude
     private Route route;
     @Column(name = "departure_time", nullable = false)
-    private LocalTime departureTime;
+    private LocalDateTime departureTime;
     @Column(name = "arrival_time", nullable = false)
-    private LocalTime arrivalTime;
+    private LocalDateTime arrivalTime;
     @Column(name = "occupied_seats", nullable = false)
     private int occupiedSeats = 0;
     @Column(name = "current_price", nullable = false, precision = 10, scale = 2)

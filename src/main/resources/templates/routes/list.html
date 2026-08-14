@@ -14,6 +14,7 @@
             <th>Route number</th>
             <th>From</th>
             <th>To</th>
+            <th>Departure city</th>
             <th>Departure time</th>
             <th>Base price</th>
         </tr>
@@ -21,6 +22,9 @@
         <tbody>
         <!-- Перебираем список маршрутов -->
         <tr th:each="route : ${routes}">
+            <td>
+                <a th:href="@{/routes/{id}/flights(id=${route.id})}" th:text="${route.routeNumber}">LC-101</a>
+            </td>
             <td th:text="${route.routeNumber}">LC-101</td>
             <td th:text="${route.departureCity}">Москва</td>
             <td th:text="${route.arrivalCity}">Стамбул</td>
