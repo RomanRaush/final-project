@@ -1,6 +1,7 @@
 package com.academy.project.model.entity;
 
 import jakarta.persistence.*;
+import lombok.Builder;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -8,6 +9,7 @@ import java.math.BigDecimal;
 @Data
 @Entity
 @Table(name = "luggage_options")
+@Builder
 public class LuggageOption {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

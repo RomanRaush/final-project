@@ -8,4 +8,5 @@ import java.util.List;
 
 public interface TicketRepository extends JpaRepository<Ticket, Long> {
     boolean existsByUserIdAndFlightIdAndStatusIn(Long userId, Long flightId, List<TicketStatus> statuses);
+    List<Ticket> findByUserIdOrderByBookingTimeDesc(Long userId);
 }
