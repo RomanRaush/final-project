@@ -8,4 +8,5 @@ import java.util.List;
 
 public interface FlightRepository extends JpaRepository<Flight, Long> {
     List<Flight> findByRouteIdAndDepartureTimeAfterOrderByDepartureTimeAsc(Long roureId, LocalDateTime now);
+    boolean existsByRouteIdAndDepartureTime(Long routeId, LocalDateTime departureTime);
 }

@@ -15,18 +15,18 @@ import java.util.List;
 
 @Controller
 @RequiredArgsConstructor
-@RequestMapping("/routes/{routeId}/flights")
+@RequestMapping("/routes/{routeNumber}/flights")
 public class FlightController {
 
     private final FlightService flightService;
     private final RouteRepository routeRepository;
 
     @GetMapping
-    public String listFlights(@PathVariable Long routeId, Model model) {
-        Route route = routeRepository.findById(routeId)
-                .orElseThrow(() -> new IllegalArgumentException("Route not found with Id: " + routeId));
+    public String listFlights(@PathVariable String  routeNumber, Model model) {
+        Route route = routeRepository.findByRouteNumber(routeNumber)
+                .orElseThrow(() -> new IllegalArgumentException("Route not found with number: " + routeNumber));
 
-        List<Flight> flights = flightService.findUpcomingByRoure(routeId);
+        List<Flight> flights = flightService.findUpcomingByRoute(route.getId());
 
         model.addAttribute("route", route);
         model.addAttribute("flights", flights);

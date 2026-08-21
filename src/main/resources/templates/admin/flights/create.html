@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Generate Flights</title>
+    <!-- Bootstrap 5 для оформления -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-5" style="max-width: 700px;">
+    <h2>Generate Flights</h2>
+
+    <!-- Сообщение об ошибке (если не удалось создать) -->
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <!-- Форма -->
+    <form th:action="@{/admin/flights/create}" th:object="${form}" method="post">
+
+        <!-- Выбор маршрута -->
+        <div class="mb-3">
+            <label class="form-label">Route</label>
+            <select th:field="*{routeId}" class="form-select" required>
+                <option value="">Select route</option>
+                <option th:each="route : ${routes}"
+                        th:value="${route.id}"
+                        th:text="${route.routeNumber} + ' (' + ${route.departureCity} + ' - ' + ${route.arrivalCity} + ')'">
+                    Route
+                </option>
+            </select>
+        </div>
+
+        <!-- Тип создания -->
+        <div class="mb-3">
+            <label class="form-label">Creation Type</label>
+            <div>
+                <input type="radio" th:field="*{creationType}" value="SINGLE" id="single">
+                <label for="single">Single flight</label><br>
+                <input type="radio" th:field="*{creationType}" value="SERIES" id="series">
+                <label for="series">Series of flights</label>
+            </div>
+        </div>
+
+        <!-- Поля для одиночного рейса -->
+        <div id="singleFields" style="display: none;">
+            <div class="mb-3">
+                <label class="form-label">Flight Date</label>
+                <input type="date" class="form-control" th:field="*{singleDate}">
+            </div>
+        </div>
+
+        <!-- Поля для серии рейсов -->
+        <div id="seriesFields" style="display: none;">
+            <div class="row">
+                <div class="col">
+                    <label class="form-label">Start Date</label>
+                    <input type="date" class="form-control" th:field="*{seriesStartDate}">
+                </div>
+                <div class="col">
+                    <label class="form-label">End Date</label>
+                    <input type="date" class="form-control" th:field="*{seriesEndDate}">
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Days of Week</label><br>
+                <label><input type="checkbox" th:field="*{daysOfWeek}" value="MONDAY"> Monday</label><br>
+                <label><input type="checkbox" th:field="*{daysOfWeek}" value="TUESDAY"> Tuesday</label><br>
+                <label><input type="checkbox" th:field="*{daysOfWeek}" value="WEDNESDAY"> Wednesday</label><br>
+                <label><input type="checkbox" th:field="*{daysOfWeek}" value="THURSDAY"> Thursday</label><br>
+                <label><input type="checkbox" th:field="*{daysOfWeek}" value="FRIDAY"> Friday</label><br>
+                <label><input type="checkbox" th:field="*{daysOfWeek}" value="SATURDAY"> Saturday</label><br>
+                <label><input type="checkbox" th:field="*{daysOfWeek}" value="SUNDAY"> Sunday</label>
+            </div>
+        </div>
+
+        <!-- Кнопки -->
+        <button type="submit" class="btn btn-primary">Generate</button>
+        <a href="/admin/routes" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+
+<!-- Скрипт для переключения полей в зависимости от типа создания -->
+<script>
+    // Получаем элементы
+    const singleRadio = document.getElementById('single');
+    const seriesRadio = document.getElementById('series');
+    const singleFields = document.getElementById('singleFields');
+    const seriesFields = document.getElementById('seriesFields');
+
+    function toggleFields() {
+        if (singleRadio && singleRadio.checked) {
+            singleFields.style.display = 'block';
+            seriesFields.style.display = 'none';
+        } else if (seriesRadio && seriesRadio.checked) {
+            singleFields.style.display = 'none';
+            seriesFields.style.display = 'block';
+        } else {
+            // Если ничего не выбрано, скрываем оба
+            singleFields.style.display = 'none';
+            seriesFields.style.display = 'none';
+        }
+    }
+
+    // Навешиваем обработчики
+    if (singleRadio) singleRadio.addEventListener('change', toggleFields);
+    if (seriesRadio) seriesRadio.addEventListener('change', toggleFields);
+
+    // При загрузке страницы, если какое-то значение уже выбрано (например, при возврате с ошибкой)
+    toggleFields();
+</script>
+</body>
+</html>

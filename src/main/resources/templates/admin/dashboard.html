@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <h1>Admin Dashboard</h1>
+    <p>Welcome, administrator!</p>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Manage Routes</h5>
+                    <p class="card-text">Create, edit, delete routes.</p>
+                    <a href="/admin/routes" class="btn btn-primary">Go to Routes</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Generate Flights</h5>
+                    <p class="card-text">Create single or series flights.</p>
+                    <a href="/admin/flights/create" class="btn btn-primary">Generate</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">View Tickets</h5>
+                    <p class="card-text">Soon...</p>
+                    <a href="#" class="btn btn-secondary disabled">Coming soon</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <form th:action="@{/logout}" method="post" style="display:inline;">
+        <button type="submit" class="btn btn-outline-danger">Logout</button>
+    </form>
+</div>
+</body>
+</html>

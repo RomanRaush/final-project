@@ -7,7 +7,15 @@
 </head>
 <body class="bg-light">
 <div class="container mt-5">
-    <h2>Available Routes</h2>
+    <div class="d-flex justify-content-between mb-3">
+        <h2>Available Routes</h2>
+        <div>
+            <a href="/my-tickets" class="btn btn-outline-primary">My Tickets</a>
+            <form th:action="@{/logout}" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-outline-danger">Logout</button>
+            </form>
+        </div>
+    </div>
     <table class="table table-striped">
         <thead>
         <tr>
@@ -23,7 +31,7 @@
         <!-- Перебираем список маршрутов -->
         <tr th:each="route : ${routes}">
             <td>
-                <a th:href="@{/routes/{id}/flights(id=${route.id})}" th:text="${route.routeNumber}">LC-101</a>
+                <a th:href="@{/routes/{routeNumber}/flights(routeNumber=${route.routeNumber})}" th:text="${route.routeNumber}">LC-101</a>
             </td>
             <td th:text="${route.routeNumber}">LC-101</td>
             <td th:text="${route.departureCity}">Москва</td>

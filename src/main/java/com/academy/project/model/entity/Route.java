@@ -8,6 +8,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
@@ -21,7 +22,7 @@ public class Route {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(name = "route_number", nullable = false, length = 20)
+    @Column(name = "route_number", nullable = false, unique = true, length = 20)
     private String routeNumber;
     @Column(name = "departure_city", nullable = false, length = 100)
     private String departureCity;
@@ -40,9 +41,9 @@ public class Route {
     @Column(name = "base_price", nullable = false, precision = 10, scale = 2)
     private BigDecimal basePrice;
     @Column(name = "valid_from", nullable = false)
-    private java.time.LocalDate validFrom;
+    private LocalDate validFrom;
     @Column(name = "valid_until")
-    private java.time.LocalDate validUntil;
+    private LocalDate validUntil;
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private RouteStatus status = RouteStatus.ACTIVE;

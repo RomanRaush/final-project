@@ -1,13 +1,11 @@
 package com.academy.project.controller;
 
 import com.academy.project.dto.BookingForm;
-import com.academy.project.model.entity.Flight;
-import com.academy.project.model.entity.LuggageOption;
-import com.academy.project.model.entity.PriorityOption;
-import com.academy.project.model.entity.Ticket;
+import com.academy.project.model.entity.*;
 import com.academy.project.model.repository.FlightRepository;
 import com.academy.project.model.repository.LuggageOptionRepository;
 import com.academy.project.model.repository.PriorityOptionRepository;
+import com.academy.project.model.repository.RouteRepository;
 import com.academy.project.service.BookingService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
@@ -19,16 +17,22 @@ import java.util.List;
 
 @Controller
 @RequiredArgsConstructor
-@RequestMapping("/flights/{flightId}/book")
+@RequestMapping("/routes/{routeNumber}/book")
 public class BookingController {
 
     private final FlightRepository flightRepository;
     private final LuggageOptionRepository luggageOptionRepository;
     private final PriorityOptionRepository priorityOptionRepository;
     private final BookingService bookingService;
+    private final RouteRepository routeRepository;
 
     @GetMapping
-    public String showBookingForm(@PathVariable Long flightId, Model model) {
+    public String showBookingForm(@PathVariable String routeNumber,
+                                  @RequestParam Long flightId,
+                                  Model model) {
+
+        Route route = routeRepository.findByRouteNumber(routeNumber)
+                .orElseThrow(() -> new IllegalArgumentException("Route not found"));
 
         Flight flight = flightRepository.findById(flightId)
                 .orElseThrow(() -> new IllegalArgumentException("Flight not found"));
@@ -36,6 +40,7 @@ public class BookingController {
         List<LuggageOption> luggageOptions = luggageOptionRepository.findAll();
         List<PriorityOption> priorityOptions = priorityOptionRepository.findAll();
 
+        model.addAttribute("route", route);
         model.addAttribute("flight", flight);
         model.addAttribute("luggageOptions", luggageOptions);
         model.addAttribute("priorityOptions", priorityOptions);
@@ -45,7 +50,8 @@ public class BookingController {
     }
 
     @PostMapping
-    public String bookTicket(@PathVariable Long flightId,
+    public String bookTicket(@PathVariable String routeNumber,
+                             @RequestParam Long flightId,
                              @ModelAttribute("form") BookingForm form,
                              Authentication authentication,
                              Model model) {
@@ -57,8 +63,11 @@ public class BookingController {
             model.addAttribute("ticket", ticket);
             return "booking/success";
         } catch(RuntimeException e) {
+            Route route = routeRepository.findByRouteNumber(routeNumber)
+                    .orElseThrow(() -> new IllegalArgumentException("Route not found"));
             Flight flight = flightRepository.findById(flightId)
                     .orElseThrow(() -> new IllegalArgumentException("Flight not found"));
+            model.addAttribute("route", route);
             model.addAttribute("flight", flight);
             model.addAttribute("luggageOptions", luggageOptionRepository.findAll());
             model.addAttribute("priorityOptions", priorityOptionRepository.findAll());

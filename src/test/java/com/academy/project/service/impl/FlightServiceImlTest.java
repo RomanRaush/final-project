@@ -44,7 +44,7 @@ public class FlightServiceImlTest {
                 .findByRouteIdAndDepartureTimeAfterOrderByDepartureTimeAsc(anyLong(),any(LocalDateTime.class)))
                 .thenReturn(expected);
 
-        List<Flight> result = flightService.findUpcomingByRoure(1l);
+        List<Flight> result = flightService.findUpcomingByRoute(1l);
 
         assertNotNull(result);
         assertEquals(1, result.size());
@@ -61,7 +61,7 @@ public class FlightServiceImlTest {
                 .findByRouteIdAndDepartureTimeAfterOrderByDepartureTimeAsc(anyLong(), any(LocalDateTime.class)))
                 .thenReturn(new ArrayList<>());
 
-        List<Flight> result = flightService.findUpcomingByRoure(2l);
+        List<Flight> result = flightService.findUpcomingByRoute(2l);
 
         assertNotNull(result);
         assertTrue(result.isEmpty());

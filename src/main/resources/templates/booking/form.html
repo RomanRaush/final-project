@@ -9,14 +9,22 @@
 <div class="container mt-5" style="max-width: 600px;">
     <h2>Book Flight</h2>
     <div class="mb-3">
-        <strong th:text="'Flight: ' + ${flight.id}">Flight: 1</strong><br>
-        <span th:text="'Departure: ' + ${#temporals.format(flight.departureTime, 'dd.MM.yyyy HH:mm')}">Departure: ...</span><br>
-        <span th:text="'Price: ' + ${flight.currentPrice}">Price: ...</span>
+        <strong th:text="'Route: ' + ${route.routeNumber} + ' (' + ${route.departureCity} + ' - ' + ${route.arrivalCity} + ')'">
+            Route: 5005 (St.Pete - Moscow)
+        </strong><br>
+        <span th:text="'Departure: ' + ${#temporals.format(flight.departureTime, 'dd.MM.yyyy HH:mm')}">
+            Departure: 20.08.2026 08:00
+        </span><br>
+        <span th:text="'Current price: ' + ${flight.currentPrice}">
+            Current price: 1500.00
+        </span>
     </div>
 
     <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
 
-    <form th:action="@{/flights/{id}/book(id=${flight.id})}" th:object="${form}" method="post">
+    <form th:action="@{/routes/{routeNumber}/book(routeNumber=${route.routeNumber})}"
+          th:object="${form}" method="post">
+        <input type="hidden" name="flightId" th:value="${flight.id}">
         <div class="mb-3">
             <label class="form-label">Luggage option</label>
             <select th:field="*{luggageOptionId}" class="form-select">
@@ -36,7 +44,8 @@
             </select>
         </div>
         <button type="submit" class="btn btn-primary">Confirm Booking</button>
-        <a th:href="@{/routes}" class="btn btn-secondary">Cancel</a>
+        <a th:href="@{/routes/{routeNumber}/flights(routeNumber=${route.routeNumber})}"
+           class="btn btn-secondary">Cancel</a>
     </form>
 </div>
 </body>
