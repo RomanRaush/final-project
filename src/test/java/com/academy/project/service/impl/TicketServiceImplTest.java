@@ -1,10 +1,7 @@
 package com.academy.project.service.impl;
 
 import com.academy.project.dto.TicketDto;
-import com.academy.project.model.entity.Flight;
-import com.academy.project.model.entity.Route;
-import com.academy.project.model.entity.Ticket;
-import com.academy.project.model.entity.User;
+import com.academy.project.model.entity.*;
 import com.academy.project.model.entity.enums.Role;
 import com.academy.project.model.entity.enums.TicketStatus;
 import com.academy.project.model.repository.TicketRepository;
@@ -19,6 +16,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -43,6 +41,9 @@ public class TicketServiceImplTest {
 
     @BeforeEach
     void setUp() {
+        City moscow = City.builder().id(1L).name("Moscow").build();
+        City istanbul = City.builder().id(2L).name("Istanbul").build();
+
         user = User.builder()
                 .id(1L)
                 .email("ivan@test.com")
@@ -53,14 +54,15 @@ public class TicketServiceImplTest {
         route = Route.builder()
                 .id(1L)
                 .routeNumber("MSK-IST")
-                .departureCity("Moscow")
-                .arrivalCity("Istanbul")
+                .departureCity(moscow)
+                .arrivalCity(istanbul)
                 .totalSeats(10)
                 .build();
 
         flight = Flight.builder()
                 .id(1L)
                 .route(route)
+                .flightNumber("MSK-IST-ABC123")
                 .departureTime(LocalDateTime.now().plusDays(1))
                 .currentPrice(new BigDecimal("1500.00"))
                 .occupiedSeats(3)
@@ -86,15 +88,10 @@ public class TicketServiceImplTest {
     }
 
     @Test
-    void findTicketsForCurrentUser_ShouldReturnTicketDtos_WhenTicketsExist() {
+    void findTicketsForCurrentUser_ShouldReturnTicketDto_WhenTicketsExist() {
 
         when(userRepository.findByEmail("ivan@test.com")).thenReturn(Optional.of(user));
-
-        List<Ticket> tickets = new ArrayList<>();
-        tickets.add(ticket1);
-        tickets.add(ticket2);
-
-        when(ticketRepository.findByUserIdOrderByBookingTimeDesc(1l)).thenReturn(tickets);
+        when(ticketRepository.findByUserIdOrderByBookingTimeDesc(1L)).thenReturn(Arrays.asList(ticket1, ticket2));
 
         List<TicketDto> result = ticketService.findTicketsForCurrentUser("ivan@test.com");
 
@@ -103,6 +100,7 @@ public class TicketServiceImplTest {
 
         TicketDto first = result.get(0);
         assertEquals(1L, first.getId());
+        assertEquals("MSK-IST-ABC123", first.getFlightNumber());
         assertEquals("Moscow", first.getDepartureCity());
         assertEquals("Istanbul", first.getArrivalCity());
         assertEquals(TicketStatus.BOOKED, first.getStatus());
@@ -134,12 +132,16 @@ public class TicketServiceImplTest {
     @Test
     void findTicketsForCurrentUser_ShouldThrowException_WhenUserNotFound() {
 
-        when(userRepository.findByEmail("ivan@test.com")).thenReturn(Optional.empty());
+        when(userRepository.findByEmail("notfound@example.com")).thenReturn(Optional.empty());
 
-        assertThrows(IllegalArgumentException.class,
-                () -> ticketService.findTicketsForCurrentUser("ivan@test.com"));
+        try {
+            ticketService.findTicketsForCurrentUser("notfound@example.com");
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            // expected
+        }
 
-        verify(userRepository).findByEmail("ivan@test.com");
+        verify(userRepository).findByEmail("notfound@example.com");
         verifyNoInteractions(ticketRepository);
     }
 }

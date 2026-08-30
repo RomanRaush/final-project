@@ -6,6 +6,7 @@ import com.academy.project.exception.UserAlreadyExistsException;
 import com.academy.project.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
 @RequiredArgsConstructor
+@Slf4j
 public class AuthController {
 
     private final UserService userService;
@@ -31,6 +33,9 @@ public class AuthController {
             BindingResult result,
             Model model
     ) {
+
+        log.info("POST /register for email={}", form.getEmail());
+
         if (result.hasErrors()) {
             return "auth/register";
         }
@@ -38,6 +43,7 @@ public class AuthController {
         try {
             userService.register(form);
         } catch (UserAlreadyExistsException | PasswordDoNotMatchException e) {
+            log.error("Registration error: {}", e.getMessage());
             model.addAttribute("error", e.getMessage());
             return "auth/register";
         }

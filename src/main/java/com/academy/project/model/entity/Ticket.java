@@ -22,19 +22,15 @@ public class Ticket {
     private Long id;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
-    @ToString.Exclude
     private User user;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "flight_id", nullable = false)
-    @ToString.Exclude
     private Flight flight;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "luggage_option_id")
-    @ToString.Exclude
     private LuggageOption luggageOption;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "priority_option_id")
-    @ToString.Exclude
     private PriorityOption priorityOption;
     @Column(name = "final_price", nullable = false, precision = 10, scale = 2)
     private BigDecimal finalPrice;
@@ -43,16 +39,9 @@ public class Ticket {
     private TicketStatus status = TicketStatus.BOOKED;
     @Column(name = "booking_time", updatable = false)
     private LocalDateTime bookingTime;
-    @Column(name = "payment_time")
-    private LocalDateTime paymentTime;
 
-    @Override
-    public String toString() {
-        return "Ticket{" +
-                "id=" + id +
-                ", finalPrice=" + finalPrice +
-                ", status=" + status +
-                ", bookingTime=" + bookingTime +
-                '}';
+    @PrePersist
+    void onCreate() {
+        bookingTime = LocalDateTime.now();
     }
 }

@@ -31,6 +31,7 @@ public class UserDetailsServiceImplTest {
     @BeforeEach
     void setUp() {
         testUser = User.builder()
+                .id(1L)
                 .email("ivan@test.com")
                 .passwordHash("passwordHash")
                 .firstName("Ivan")
@@ -59,7 +60,6 @@ public class UserDetailsServiceImplTest {
         }
 
         assertTrue(hasClientRole, "User should have ROLE_CLIENT authority");
-
         verify(userRepository).findByEmail("ivan@test.com");
     }
 
@@ -72,7 +72,7 @@ public class UserDetailsServiceImplTest {
             userDetailsService.loadUserByUsername("notfound@test.com");
             fail("Expected UsernameNotFoundException");
         } catch (UsernameNotFoundException e) {
-
+            //expected
         }
 
         verify(userRepository).findByEmail("notfound@test.com");

@@ -1,62 +1,48 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8">
     <title>Route Form</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light">
 <div class="container mt-5" style="max-width: 600px;">
     <h2 th:text="${routeId} ? 'Edit Route' : 'Create Route'">Create Route</h2>
+
     <form th:action="${routeId} ? @{/admin/routes/{id}/edit(id=${routeId})} : @{/admin/routes/create}"
           th:object="${routeForm}" method="post">
+
         <div class="mb-3">
             <label class="form-label">Route Number</label>
             <input type="text" class="form-control" th:field="*{routeNumber}">
         </div>
+
         <div class="mb-3">
             <label class="form-label">Departure City</label>
-            <input type="text" class="form-control" th:field="*{departureCity}">
+            <select th:field="*{departureCityId}" class="form-select">
+                <option value="">Select city</option>
+                <option th:each="city : ${cities}" th:value="${city.id}" th:text="${city.name}">City</option>
+            </select>
         </div>
+
         <div class="mb-3">
             <label class="form-label">Arrival City</label>
-            <input type="text" class="form-control" th:field="*{arrivalCity}">
+            <select th:field="*{arrivalCityId}" class="form-select">
+                <option value="">Select city</option>
+                <option th:each="city : ${cities}" th:value="${city.id}" th:text="${city.name}">City</option>
+            </select>
         </div>
-        <div class="row">
-            <div class="col">
-                <label class="form-label">Departure Time (HH:mm)</label>
-                <input type="time" class="form-control" th:field="*{departureTime}">
-            </div>
-            <div class="col">
-                <label class="form-label">Arrival Time (HH:mm)</label>
-                <input type="time" class="form-control" th:field="*{arrivalTime}">
-            </div>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Flight Duration (minutes)</label>
-            <input type="number" class="form-control" th:field="*{flightDurationMinutes}">
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Days of Week (comma separated, e.g., 1,2,3,4,5)</label>
-            <input type="text" class="form-control" th:field="*{daysOfWeek}">
-        </div>
+
         <div class="mb-3">
             <label class="form-label">Total Seats</label>
             <input type="number" class="form-control" th:field="*{totalSeats}">
         </div>
+
         <div class="mb-3">
             <label class="form-label">Base Price</label>
             <input type="number" step="0.01" class="form-control" th:field="*{basePrice}">
         </div>
-        <div class="row">
-            <div class="col">
-                <label class="form-label">Valid From</label>
-                <input type="date" class="form-control" th:field="*{validFrom}">
-            </div>
-            <div class="col">
-                <label class="form-label">Valid Until</label>
-                <input type="date" class="form-control" th:field="*{validUntil}">
-            </div>
-        </div>
+
         <button type="submit" class="btn btn-primary mt-3">Save</button>
         <a href="/admin/routes" class="btn btn-secondary mt-3">Cancel</a>
     </form>

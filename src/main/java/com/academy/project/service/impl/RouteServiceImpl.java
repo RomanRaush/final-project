@@ -5,6 +5,7 @@ import com.academy.project.model.entity.enums.RouteStatus;
 import com.academy.project.model.repository.RouteRepository;
 import com.academy.project.service.RouteService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -13,13 +14,14 @@ import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class RouteServiceImpl implements RouteService {
 
     private final RouteRepository routeRepository;
 
     @Override
     public List<Route> findAllActive() {
-        return routeRepository.findByStatus(RouteStatus.ACTIVE);
+        return routeRepository.findByStatusWithCities(RouteStatus.ACTIVE);
     }
 
     @Override
@@ -35,12 +37,20 @@ public class RouteServiceImpl implements RouteService {
     @Override
     @Transactional
     public Route save(Route route) {
-        return routeRepository.save(route);
+        boolean isNew = route.getId() == null;
+        Route saved = routeRepository.save(route);
+        if (isNew) {
+            log.info("Created new route: id={}, routeNumber={}", saved.getId(), saved.getRouteNumber());
+        } else {
+            log.info("Updated route: id={}, routeNumber={}", saved.getId(), saved.getRouteNumber());
+        }
+        return saved;
     }
 
     @Override
     @Transactional
     public void deleteById(Long id) {
+        log.warn("Deleting route with id={}", id);
         routeRepository.deleteById(id);
     }
 }

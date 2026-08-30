@@ -8,44 +8,53 @@
 <body class="bg-light">
 <div class="container mt-5" style="max-width: 600px;">
     <h2>Book Flight</h2>
+
+    <!-- Информация о выбранном рейсе -->
     <div class="mb-3">
-        <strong th:text="'Route: ' + ${route.routeNumber} + ' (' + ${route.departureCity} + ' - ' + ${route.arrivalCity} + ')'">
-            Route: 5005 (St.Pete - Moscow)
-        </strong><br>
+        <strong th:text="'Flight: ' + ${flight.flightNumber}">Flight: FL-123456</strong><br>
         <span th:text="'Departure: ' + ${#temporals.format(flight.departureTime, 'dd.MM.yyyy HH:mm')}">
             Departure: 20.08.2026 08:00
         </span><br>
         <span th:text="'Current price: ' + ${flight.currentPrice}">
-            Current price: 1500.00
+            Current price: 99.99
         </span>
     </div>
 
+    <!-- Сообщение об ошибке, если есть -->
     <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
 
-    <form th:action="@{/routes/{routeNumber}/book(routeNumber=${route.routeNumber})}"
+    <!-- Форма бронирования -->
+    <form th:action="@{/flights/{flightNumber}/book(flightNumber=${flight.flightNumber})}"
           th:object="${form}" method="post">
-        <input type="hidden" name="flightId" th:value="${flight.id}">
+
+        <!-- Выбор багажа -->
         <div class="mb-3">
             <label class="form-label">Luggage option</label>
             <select th:field="*{luggageOptionId}" class="form-select">
                 <option value="">No luggage</option>
                 <option th:each="option : ${luggageOptions}"
                         th:value="${option.id}"
-                        th:text="${option.name} + ' (+' + ${option.extraCost} + ')'">Luggage</option>
+                        th:text="${option.name} + ' (+' + ${option.extraCost} + ')'">
+                    Luggage
+                </option>
             </select>
         </div>
+
+        <!-- Выбор приоритета -->
         <div class="mb-3">
             <label class="form-label">Priority option</label>
             <select th:field="*{priorityOptionId}" class="form-select">
                 <option value="">Standard</option>
                 <option th:each="option : ${priorityOptions}"
                         th:value="${option.id}"
-                        th:text="${option.name} + ' (+' + ${option.extraCost} + ')'">Priority</option>
+                        th:text="${option.name} + ' (+' + ${option.extraCost} + ')'">
+                    Priority
+                </option>
             </select>
         </div>
+
         <button type="submit" class="btn btn-primary">Confirm Booking</button>
-        <a th:href="@{/routes/{routeNumber}/flights(routeNumber=${route.routeNumber})}"
-           class="btn btn-secondary">Cancel</a>
+        <a th:href="@{/routes}" class="btn btn-secondary">Cancel</a>
     </form>
 </div>
 </body>

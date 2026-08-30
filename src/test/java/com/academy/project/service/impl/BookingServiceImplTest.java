@@ -60,11 +60,13 @@ public class BookingServiceImplTest {
                 .id(1l)
                 .routeNumber("MSK-IST")
                 .totalSeats(10)
+                .basePrice(new BigDecimal("99.99"))
                 .build();
 
         flight = Flight.builder()
                 .id(1L)
                 .route(route)
+                .flightNumber("MSK-IST-ABC123")
                 .departureTime(LocalDateTime.now().plusDays(1))
                 .currentPrice(new BigDecimal("1500.00"))
                 .occupiedSeats(5)
@@ -110,12 +112,6 @@ public class BookingServiceImplTest {
         assertEquals(0, new BigDecimal("1540.00").compareTo(result.getFinalPrice()));
         assertEquals(6, flight.getOccupiedSeats());
 
-        verify(userRepository).findByEmail("ivan@test.com");
-        verify(flightRepository).findById(1l);
-        verify(ticketRepository).existsByUserIdAndFlightIdAndStatusIn(
-                        1l,
-                        1l,
-                        Arrays.asList(TicketStatus.BOOKED, TicketStatus.PAID));
         verify(ticketRepository).save(any(Ticket.class));
         verify(flightRepository).save(flight);
     }

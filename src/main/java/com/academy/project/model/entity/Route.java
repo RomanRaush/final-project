@@ -8,9 +8,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 
 @Entity
 @Table(name = "routes")
@@ -24,28 +22,18 @@ public class Route {
     private Long id;
     @Column(name = "route_number", nullable = false, unique = true, length = 20)
     private String routeNumber;
-    @Column(name = "departure_city", nullable = false, length = 100)
-    private String departureCity;
-    @Column(name = "arrival_city", nullable = false, length = 100)
-    private String arrivalCity;
-    @Column(name = "departure_time", nullable = false)
-    private LocalTime departureTime;
-    @Column(name = "arrival_time", nullable = false)
-    private LocalTime arrivalTime;
-    @Column(name = "flight_duration_minutes", nullable = false)
-    private Integer flightDurationMinutes;
-    @Column(name = "days_of_week", nullable = false, length = 20)
-    private String daysOfWeek;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "departure_city_id", nullable = false)
+    private City departureCity;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "arrival_city_id", nullable = false)
+    private City arrivalCity;
     @Column(name = "total_seats", nullable = false)
     private int totalSeats;
     @Column(name = "base_price", nullable = false, precision = 10, scale = 2)
     private BigDecimal basePrice;
-    @Column(name = "valid_from", nullable = false)
-    private LocalDate validFrom;
-    @Column(name = "valid_until")
-    private LocalDate validUntil;
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
+    @Column(nullable = false)
     private RouteStatus status = RouteStatus.ACTIVE;
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
@@ -53,5 +41,13 @@ public class Route {
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();
+    }
+
+    public String getDepartureCityName() {
+        return departureCity != null ? departureCity.getName() : "";
+    }
+
+    public String getArrivalCityName() {
+        return arrivalCity != null ? arrivalCity.getName() : "";
     }
 }

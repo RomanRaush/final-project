@@ -23,7 +23,7 @@
                 <option value="">Select route</option>
                 <option th:each="route : ${routes}"
                         th:value="${route.id}"
-                        th:text="${route.routeNumber} + ' (' + ${route.departureCity} + ' - ' + ${route.arrivalCity} + ')'">
+                        th:text="${route.routeNumber} + ' (' + ${route.departureCityName} + ' - ' + ${route.arrivalCityName} + ')'">
                     Route
                 </option>
             </select>
@@ -46,7 +46,18 @@
                 <label class="form-label">Flight Date</label>
                 <input type="date" class="form-control" th:field="*{singleDate}">
             </div>
+            <div class="row">
+                <div class="col">
+                    <label class="form-label">Departure Time (HH:mm)</label>
+                    <input type="time" class="form-control" th:field="*{singleDepartureTime}">
+                </div>
+                <div class="col">
+                    <label class="form-label">Arrival Time (HH:mm)</label>
+                    <input type="time" class="form-control" th:field="*{singleArrivalTime}">
+                </div>
+            </div>
         </div>
+
 
         <!-- Поля для серии рейсов -->
         <div id="seriesFields" style="display: none;">
@@ -58,6 +69,16 @@
                 <div class="col">
                     <label class="form-label">End Date</label>
                     <input type="date" class="form-control" th:field="*{seriesEndDate}">
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col">
+                    <label class="form-label">Departure Time (HH:mm)</label>
+                    <input type="time" class="form-control" th:field="*{seriesDepartureTime}">
+                </div>
+                <div class="col">
+                    <label class="form-label">Arrival Time (HH:mm)</label>
+                    <input type="time" class="form-control" th:field="*{seriesArrivalTime}">
                 </div>
             </div>
             <div class="mb-3">

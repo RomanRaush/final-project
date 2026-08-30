@@ -7,6 +7,7 @@ import com.academy.project.model.repository.TicketRepository;
 import com.academy.project.model.repository.UserRepository;
 import com.academy.project.service.TicketService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,6 +16,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class TicketServiceImpl implements TicketService {
 
     private final UserRepository userRepository;
@@ -23,6 +25,7 @@ public class TicketServiceImpl implements TicketService {
     @Override
     @Transactional(readOnly = true)
     public List<TicketDto> findTicketsForCurrentUser(String userEmail) {
+        log.debug("Getting tickets for user {}", userEmail);
 
         User user = userRepository.findByEmail(userEmail)
                 .orElseThrow(()-> new IllegalArgumentException("User not found with email: " + userEmail));
@@ -34,8 +37,9 @@ public class TicketServiceImpl implements TicketService {
         for (Ticket ticket : tickets) {
             TicketDto ticketDto = new TicketDto();
             ticketDto.setId(ticket.getId());
-            ticketDto.setDepartureCity(ticket.getFlight().getRoute().getDepartureCity());
-            ticketDto.setArrivalCity(ticket.getFlight().getRoute().getArrivalCity());
+            ticketDto.setFlightNumber(ticket.getFlight().getFlightNumber());
+            ticketDto.setDepartureCity(ticket.getFlight().getRoute().getDepartureCityName());
+            ticketDto.setArrivalCity(ticket.getFlight().getRoute().getArrivalCityName());
             ticketDto.setDepartureTime(ticket.getFlight().getDepartureTime());
             ticketDto.setFinalPrice(ticket.getFinalPrice());
             ticketDto.setStatus(ticket.getStatus());
@@ -43,6 +47,7 @@ public class TicketServiceImpl implements TicketService {
             result.add(ticketDto);
         }
 
+        log.debug("Found {} tickets", result.size());
         return result;
     }
 }

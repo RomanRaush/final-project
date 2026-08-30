@@ -20,6 +20,8 @@ public class Flight {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @EqualsAndHashCode.Include
     private Long id;
+    @Column(name = "flight_number", nullable = false, unique = true, length = 50)
+    private String flightNumber;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "route_id", nullable = false)
     @ToString.Exclude
@@ -38,20 +40,21 @@ public class Flight {
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
-    public String getDepartureCity() {
+    @PrePersist
+    void onCreate() {
+        createdAt = LocalDateTime.now();
+    }
+
+    public City getDepartureCity() {
         return route.getDepartureCity();
     }
 
-    public String getArrivalCity() {
+    public City getArrivalCity() {
         return route.getArrivalCity();
     }
 
     public int getTotalSeats() {
         return route.getTotalSeats();
-    }
-
-    public String getFlightNumber() {
-        return route.getRouteNumber() + "-" + id;
     }
 
     @Override

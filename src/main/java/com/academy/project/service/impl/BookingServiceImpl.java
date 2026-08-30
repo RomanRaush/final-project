@@ -9,6 +9,7 @@ import com.academy.project.model.repository.*;
 import com.academy.project.service.BookingService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -16,6 +17,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class BookingServiceImpl implements BookingService {
 
     private final UserRepository userRepository;
@@ -27,6 +29,7 @@ public class BookingServiceImpl implements BookingService {
     @Override
     @Transactional
     public Ticket bookTicket(String userEmail, Long flightId, BookingForm form) {
+        log.info("Booking ticket: user={}, flightId={}", userEmail, flightId);
 
         User user = userRepository.findByEmail(userEmail)
                 .orElseThrow(() -> new IllegalArgumentException("User not found"));
@@ -37,6 +40,7 @@ public class BookingServiceImpl implements BookingService {
         int totalSeats = flight.getRoute().getTotalSeats();
 
         if (flight.getOccupiedSeats() >= totalSeats) {
+            log.warn("No seats available for flight id={}", flightId);
             throw new NoSeatsAvailableException("No seats available for this flight");
         }
 
@@ -84,6 +88,9 @@ public class BookingServiceImpl implements BookingService {
 
         flight.setOccupiedSeats(flight.getOccupiedSeats() + 1);
         flightRepository.save(flight);
+
+        log.info("Ticket booked successfully: ticketId={}, flightNumber={}, price={}",
+                savedTicket.getId(), flight.getFlightNumber(), totalPrice);
 
         return savedTicket;
     }
