@@ -1,7 +1,7 @@
 package com.academy.project.service.impl;
 
 import com.academy.project.dto.FlightSearchForm;
-import com.academy.project.dto.FlightSearchProjection;
+import com.academy.project.model.projection.FlightSearchProjection;
 import com.academy.project.model.repository.FlightRepository;
 import com.academy.project.service.FlightSearchService;
 import lombok.RequiredArgsConstructor;

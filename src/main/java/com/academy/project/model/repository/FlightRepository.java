@@ -1,6 +1,6 @@
 package com.academy.project.model.repository;
 
-import com.academy.project.dto.FlightSearchProjection;
+import com.academy.project.model.projection.FlightSearchProjection;
 import com.academy.project.model.entity.Flight;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -16,6 +16,7 @@ public interface FlightRepository extends JpaRepository<Flight, Long> {
     List<Flight> findByRouteIdAndDepartureTimeAfterOrderByDepartureTimeAsc(Long roureId, LocalDateTime now);
     boolean existsByRouteIdAndDepartureTime(Long routeId, LocalDateTime departureTime);
     Optional<Flight> findByFlightNumber(String flightNumber);
+
     @Query("SELECT f.flightNumber AS flightNumber, " +
             "f.departureTime AS departureTime, " +
             "f.arrivalTime AS arrivalTime, " +
@@ -32,6 +33,7 @@ public interface FlightRepository extends JpaRepository<Flight, Long> {
             @Param("start") LocalDateTime start,
             @Param("end") LocalDateTime end,
             Pageable pageable);
+
     List<Flight> findByRouteIdAndDepartureTimeBetweenOrderByDepartureTimeAsc(
             Long routeId, LocalDateTime start, LocalDateTime end);
     Page<Flight> findByRouteIdAndDepartureTimeAfterOrderByDepartureTimeAsc(Long routeId,

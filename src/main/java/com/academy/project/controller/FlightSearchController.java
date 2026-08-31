@@ -1,7 +1,7 @@
 package com.academy.project.controller;
 
 import com.academy.project.dto.FlightSearchForm;
-import com.academy.project.dto.FlightSearchProjection;
+import com.academy.project.model.projection.FlightSearchProjection;
 import com.academy.project.model.entity.City;
 import com.academy.project.model.repository.CityRepository;
 import com.academy.project.service.FlightSearchService;
@@ -22,7 +22,6 @@ public class FlightSearchController {
     private final FlightSearchService flightSearchService;
     private final CityRepository cityRepository;
 
-    // Показ формы поиска
     @GetMapping("/flights/search")
     public String showSearchForm(Model model) {
         model.addAttribute("cities", cityRepository.findAllByOrderByNameAsc());
@@ -30,7 +29,6 @@ public class FlightSearchController {
         return "flights/search";
     }
 
-    // Результаты поиска
     @GetMapping("/flights/search/results")
     public String searchResults(
             @ModelAttribute("form") FlightSearchForm form,
@@ -41,7 +39,6 @@ public class FlightSearchController {
         Pageable pageable = PageRequest.of(page, size);
         Page<FlightSearchProjection> results = flightSearchService.search(form, pageable);
 
-        // Загружаем города по id и передаём их названия
         City departureCity = cityRepository.findById(form.getDepartureCityId()).orElse(null);
         City arrivalCity = cityRepository.findById(form.getArrivalCityId()).orElse(null);
 

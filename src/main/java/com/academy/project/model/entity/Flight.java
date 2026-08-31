@@ -7,6 +7,10 @@ import lombok.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+/**
+ * Concrete flight instance. Contains unique flight number, departure/arrival times,
+ * current price and occupied seats.
+ */
 @Entity
 @Table(name = "flights")
 @Getter
@@ -43,28 +47,5 @@ public class Flight {
     @PrePersist
     void onCreate() {
         createdAt = LocalDateTime.now();
-    }
-
-    public City getDepartureCity() {
-        return route.getDepartureCity();
-    }
-
-    public City getArrivalCity() {
-        return route.getArrivalCity();
-    }
-
-    public int getTotalSeats() {
-        return route.getTotalSeats();
-    }
-
-    @Override
-    public String toString() {
-        return "Flight{" +
-                "id=" + id +
-                ", routeNumber=" + (route != null ? route.getRouteNumber() : "null") +
-                ", departureTime=" + departureTime +
-                ", currentPrice=" + currentPrice +
-                ", status=" + status +
-                '}';
     }
 }

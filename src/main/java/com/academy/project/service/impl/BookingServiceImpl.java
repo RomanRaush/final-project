@@ -13,6 +13,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 @Service
@@ -54,6 +56,31 @@ public class BookingServiceImpl implements BookingService {
             throw new DuplicateBookingException("You already have a booking for this flight");
         }
 
+        // Dynamic pricing
+        BigDecimal basePrice = flight.getCurrentPrice();
+
+        double occupancyRate = (double) flight.getOccupiedSeats() / totalSeats;
+        BigDecimal occupancyMultiplier = BigDecimal.ONE;
+        if (occupancyRate >= 0.8) {
+            occupancyMultiplier = new BigDecimal("1.50");
+            log.debug("High occupancy ({}), applying multiplier 1.5", occupancyRate);
+        } else if (occupancyRate >= 0.6) {
+            occupancyMultiplier = new BigDecimal("1.25");
+            log.debug("Medium occupancy ({}), applying multiplier 1.25", occupancyRate);
+        }
+
+        long daysBefore = ChronoUnit.DAYS.between(LocalDate.now(), flight.getDepartureTime().toLocalDate());
+        BigDecimal dateMultiplier = BigDecimal.ONE;
+        if (daysBefore <= 3) {
+            dateMultiplier = new BigDecimal("1.30");
+            log.debug("Less than 3 days before departure ({}), applying multiplier 1.3", daysBefore);
+        } else if (daysBefore <= 7) {
+            dateMultiplier = new BigDecimal("1.15");
+            log.debug("Less than 7 days before departure ({}), applying multiplier 1.15", daysBefore);
+        }
+
+        BigDecimal dynamicPrice = basePrice.multiply(occupancyMultiplier).multiply(dateMultiplier);
+
         LuggageOption luggageOption = null;
         if (form.getLuggageOptionId() != null) {
             luggageOption = luggageOptionRepository.findById(form.getLuggageOptionId())
@@ -66,7 +93,8 @@ public class BookingServiceImpl implements BookingService {
                     .orElseThrow(() -> new IllegalArgumentException("Priority option not found"));
         }
 
-        BigDecimal totalPrice = flight.getCurrentPrice();
+        BigDecimal totalPrice = dynamicPrice;
+
         if (luggageOption != null) {
             totalPrice = totalPrice.add(luggageOption.getExtraCost());
         }
@@ -74,6 +102,9 @@ public class BookingServiceImpl implements BookingService {
         if (priorityOption != null) {
             totalPrice = totalPrice.add(priorityOption.getExtraCost());
         }
+
+        log.info("Dynamic price calculated: base={}, occupancyMult={}, dateMult={}, final={}",
+                basePrice, occupancyMultiplier, dateMultiplier, totalPrice);
 
         Ticket ticket = Ticket.builder()
                 .user(user)

@@ -10,6 +10,10 @@ import lombok.NoArgsConstructor;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+/**
+ * Represents a route (flight template). It holds departure and arrival cities,
+ * total seats, base price, but no time/days (those are specified when creating flights).
+ */
 @Entity
 @Table(name = "routes")
 @Data
@@ -43,6 +47,7 @@ public class Route {
         createdAt = LocalDateTime.now();
     }
 
+    /** Helper methods to avoid lazy loading issues in templates. */
     public String getDepartureCityName() {
         return departureCity != null ? departureCity.getName() : "";
     }

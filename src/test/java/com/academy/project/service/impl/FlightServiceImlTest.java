@@ -146,8 +146,8 @@ public class FlightServiceImlTest {
 
     @Test
     void createFlightSeries_ShouldCreateFlightsForSelectedDays() {
-        LocalDate start = LocalDate.of(2026, 8, 17); // Monday
-        LocalDate end = LocalDate.of(2026, 8, 23);   // Sunday
+        LocalDate start = LocalDate.of(2026, 8, 17);
+        LocalDate end = LocalDate.of(2026, 8, 23);
         List<DayOfWeek> days = Arrays.asList(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY);
 
         LocalTime depTime = LocalTime.of(8, 0);
@@ -175,8 +175,8 @@ public class FlightServiceImlTest {
 
     @Test
     void createFlightSeries_ShouldSkipDuplicateFlights() {
-        LocalDate start = LocalDate.of(2026, 8, 17); // Monday
-        LocalDate end = LocalDate.of(2026, 8, 18);   // Tuesday (only Monday selected)
+        LocalDate start = LocalDate.of(2026, 8, 17);
+        LocalDate end = LocalDate.of(2026, 8, 18);
         List<DayOfWeek> days = Arrays.asList(DayOfWeek.MONDAY);
 
         LocalTime depTime = LocalTime.of(8, 0);
@@ -189,7 +189,7 @@ public class FlightServiceImlTest {
         List<Flight> created = flightService.createFlightSeries(route, start, end, days, depTime, arrTime);
 
         assertNotNull(created);
-        assertTrue(created.isEmpty()); // ни один рейс не создан, так как дубликат
+        assertTrue(created.isEmpty());
 
         verify(flightRepository, never()).save(any());
     }

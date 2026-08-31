@@ -16,7 +16,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.Arrays;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -67,7 +66,7 @@ public class BookingServiceImplTest {
                 .id(1L)
                 .route(route)
                 .flightNumber("MSK-IST-ABC123")
-                .departureTime(LocalDateTime.now().plusDays(1))
+                .departureTime(LocalDateTime.now().plusDays(30))
                 .currentPrice(new BigDecimal("1500.00"))
                 .occupiedSeats(5)
                 .build();
@@ -143,5 +142,35 @@ public class BookingServiceImplTest {
 
         verify(ticketRepository, never()).save(any());
         verify(flightRepository, never()).save(any());
+    }
+
+    @Test
+    void bookTicket_ShouldApplyDynamicMultipliers_WhenHighOccupancyAndCloseDate() {
+
+        flight.setOccupiedSeats(8);
+        flight.setDepartureTime(LocalDateTime.now().plusDays(2));
+
+        when(userRepository.findByEmail("test@example.com")).thenReturn(Optional.of(user));
+        when(flightRepository.findById(1L)).thenReturn(Optional.of(flight));
+        when(ticketRepository.existsByUserIdAndFlightIdAndStatusIn(anyLong(), anyLong(), anyList()))
+                .thenReturn(false);
+        when(luggageOptionRepository.findById(1L)).thenReturn(Optional.of(luggageOption));
+        when(priorityOptionRepository.findById(1L)).thenReturn(Optional.of(priorityOption));
+        when(ticketRepository.save(any(Ticket.class))).thenAnswer(inv -> {
+            Ticket t = inv.getArgument(0);
+            t.setId(1L);
+            return t;
+        });
+        when(flightRepository.save(any(Flight.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        Ticket result = bookingService.bookTicket("test@example.com", 1L, bookingForm);
+
+        BigDecimal expected = new BigDecimal("1500.00")
+                .multiply(new BigDecimal("1.50"))
+                .multiply(new BigDecimal("1.30"))
+                .add(luggageOption.getExtraCost())
+                .add(priorityOption.getExtraCost());
+
+        assertEquals(0, expected.compareTo(result.getFinalPrice()));
     }
 }

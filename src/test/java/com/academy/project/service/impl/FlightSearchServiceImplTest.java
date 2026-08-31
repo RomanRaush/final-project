@@ -1,7 +1,7 @@
 package com.academy.project.service.impl;
 
 import com.academy.project.dto.FlightSearchForm;
-import com.academy.project.dto.FlightSearchProjection;
+import com.academy.project.model.projection.FlightSearchProjection;
 import com.academy.project.model.repository.FlightRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -31,7 +31,7 @@ class FlightSearchServiceImplTest {
 
     @Test
     void search_ShouldReturnPageOfProjections() {
-        // Подготовка формы
+
         FlightSearchForm form = new FlightSearchForm();
         form.setDepartureCityId(1L);
         form.setArrivalCityId(2L);
@@ -39,25 +39,20 @@ class FlightSearchServiceImplTest {
 
         Pageable pageable = PageRequest.of(0, 10);
 
-        // Создаём мок-проекцию
         FlightSearchProjection projection = mock(FlightSearchProjection.class);
         Page<FlightSearchProjection> expectedPage = new PageImpl<>(List.of(projection), pageable, 1);
 
-        // Мокаем вызов репозитория
         when(flightRepository.searchFlights(
                 eq(1L), eq(2L), any(LocalDateTime.class), any(LocalDateTime.class), eq(pageable)
         )).thenReturn(expectedPage);
 
-        // Вызываем метод
         Page<FlightSearchProjection> result = flightSearchService.search(form, pageable);
 
-        // Проверяем результат
         assertNotNull(result);
         assertEquals(1, result.getTotalElements());
         assertEquals(0, result.getNumber());
         assertEquals(10, result.getSize());
 
-        // Проверяем, что репозиторий вызван с правильными параметрами
         verify(flightRepository).searchFlights(
                 eq(1L), eq(2L), any(LocalDateTime.class), any(LocalDateTime.class), eq(pageable)
         );

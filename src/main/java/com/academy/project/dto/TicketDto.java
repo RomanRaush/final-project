@@ -1,6 +1,5 @@
 package com.academy.project.dto;
 
-import com.academy.project.model.entity.City;
 import com.academy.project.model.entity.enums.TicketStatus;
 import lombok.Data;
 

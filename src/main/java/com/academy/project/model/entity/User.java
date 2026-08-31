@@ -9,6 +9,10 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
+/**
+ * Represents a user of the system (client or admin).
+ * Passwords are stored as BCrypt hashes.
+ */
 @Data
 @Entity
 @Table(name = "users")

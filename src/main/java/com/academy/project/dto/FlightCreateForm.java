@@ -11,7 +11,7 @@ import java.util.List;
 @Data
 public class FlightCreateForm {
     private Long routeId;
-    private String creationType;
+    private String creationType;   // "SINGLE" or "SERIES"
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate singleDate;
     @DateTimeFormat(pattern = "HH:mm")
